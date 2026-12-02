@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sjb-tooltip-css-only — demo</title>
+    <link rel="stylesheet" href="tooltip.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 4rem 1.25rem 3rem;
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+            color: #212529;
+            background: #fff;
+        }
+
+        main {
+            max-width: 40rem;
+            margin: 0 auto;
+        }
+
+        section {
+            margin: 1.75rem 0;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            margin: 0 0 0.35rem;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 0.75rem;
+        }
+
+        button {
+            font: inherit;
+            padding: 0.4rem 0.75rem;
+            border: 1px solid #adb5bd;
+            border-radius: 0.25rem;
+            background: #fff;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        button.icono {
+            width: 2.25rem;
+            height: 2.25rem;
+            padding: 0;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        label.sjb-tooltip-css {
+            display: inline-flex;
+            gap: 0.4rem;
+            align-items: center;
+            padding: 0.4rem 0.6rem;
+            border: 1px solid #dee2e6;
+            border-radius: 0.25rem;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .demo-tema {
+            --sjb-tooltip-bg: #1f4b3a;
+            --sjb-tooltip-color: #f4f1ea;
+            --sjb-tooltip-font: 600 1rem/1.4 ui-serif, Georgia, serif;
+            padding: 1rem;
+            background: #f4f1ea;
+            border: 1px dashed #1f4b3a;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>sjb-tooltip-css-only</h1>
+        <p>Pasa el ratón o pulsa Tab. El globo sale de <code>tooltip.css</code>, sin JavaScript.</p>
+
+        <section>
+            <h2>Solo icono, con aria-label</h2>
+            <p>El mismo texto es el globo y el nombre accesible.</p>
+            <button type="button" class="sjb-tooltip-css icono" aria-label="Cerrar">×</button>
+        </section>
+
+        <section>
+            <h2>Texto visible, con data-tooltip</h2>
+            <p>La ayuda es solo visual: no sustituye al texto del botón.</p>
+            <button type="button" class="sjb-tooltip-css" data-tooltip="Descarga el informe en PDF">Exportar</button>
+        </section>
+
+        <section>
+            <h2>Label que envuelve un checkbox</h2>
+            <p>El input no admite ::before ni ::after. Al enfocar el checkbox con el teclado, :has(:focus-visible) abre el globo.</p>
+            <label class="sjb-tooltip-css" data-tooltip="Recibirás un correo al mes">
+                <input type="checkbox"> Avisarme de novedades
+            </label>
+        </section>
+
+        <section>
+            <h2>Ayuda importante, con aria-describedby</h2>
+            <p>La misma frase va en el globo y en un span oculto, para que un lector de pantalla la anuncie.</p>
+            <button type="button" class="sjb-tooltip-css" data-tooltip="Se envía una copia a tu correo" aria-describedby="ayuda-copia">
+                Enviar
+            </button>
+            <span id="ayuda-copia" class="visually-hidden">Se envía una copia a tu correo</span>
+        </section>
+
+        <section>
+            <h2>Por debajo, con sjb-tooltip-css--bottom</h2>
+            <p>Útil cuando arriba no cabe, por ejemplo en la primera fila de una tabla con overflow.</p>
+            <button type="button" class="sjb-tooltip-css sjb-tooltip-css--bottom" data-tooltip="Este globo sale por debajo del botón">
+                Ver debajo
+            </button>
+        </section>
+
+        <section>
+            <h2>Tema redefinido en el bloque</h2>
+            <p>Este contenedor cambia las tres variables: fondo, color del texto y la propiedad font completa.</p>
+            <div class="demo-tema">
+                <button type="button" class="sjb-tooltip-css" data-tooltip="Mismos tres ajustes, otros valores">
+                    Tema alternativo
+                </button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

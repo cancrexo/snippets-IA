@@ -1,0 +1,5 @@
+# SNIPPETS-IA
+
+Almacén de snippets reutilizables entre proyectos. Cada carpeta es un snippet independiente: se copia o se enlaza, sin build.
+
+- [sjb-tooltip-css-only](sjb-tooltip-css-only/) — Globo de ayuda solo con CSS, al pasar el ratón o al recibir el foco, sin JavaScript.
