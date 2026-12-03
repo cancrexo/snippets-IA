@@ -32,11 +32,20 @@ input[type="checkbox"].sjb-switch {
     /* El navegador pone su propia fuente al input; sin esto, el em no sigue al contenedor. */
     font-size: inherit;
     cursor: pointer;
+    /* Neutralizan estilos de checkbox del host (por ejemplo, forms.css de WordPress). */
+    box-shadow: none;
+    min-width: 0;
+    line-height: normal;
+    transition: none;
 }
 
 /* top y translateY centran el círculo: el borde de 1px no escala con el em. */
 input[type="checkbox"].sjb-switch::before {
     content: "";
+    /* Neutralizan estilos de checkbox del host (por ejemplo, forms.css de WordPress). */
+    margin: 0;
+    float: none;
+    display: block;
     position: absolute;
     top: 50%;
     left: 0.125em;
@@ -54,7 +63,23 @@ input[type="checkbox"].sjb-switch:checked {
 
 /* 1.25em = círculo (1.125em) + separación (0.125em). */
 input[type="checkbox"].sjb-switch:checked::before {
+    /* Neutralizan estilos de checkbox del host (por ejemplo, forms.css de WordPress). */
+    content: "";
+    margin: 0;
+    float: none;
+    width: 1.125em;
+    height: 1.125em;
     left: calc(100% - 1.25em);
+}
+
+input[type="checkbox"].sjb-switch:focus {
+    /* Neutralizan estilos de checkbox del host (por ejemplo, forms.css de WordPress). */
+    box-shadow: none;
+}
+
+/* El :focus del host cambia el border-color y empata con el border del snippet si esa hoja va después. */
+input[type="checkbox"].sjb-switch:focus:not(:checked) {
+    border-color: var(--sjb-switch-fondo);
 }
 
 input[type="checkbox"].sjb-switch:focus-visible {

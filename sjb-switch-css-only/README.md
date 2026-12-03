@@ -55,6 +55,10 @@ El carril mide `2.75em` por `1.5em`, el círculo `1.125em` y la separación `0.1
 
 Es un checkbox nativo. Tab llega a él, la barra espaciadora lo cambia, va en formularios y no necesita JavaScript.
 
+## Dentro del escritorio de WordPress
+
+En `wp-admin`, `forms.css` pinta todos los checkboxes: pone la marca al marcarlos, un margen negativo, `float` y un anillo de foco. El snippet anula esa marca, ese margen, ese float y ese anillo, así que se puede usar en las pantallas de ajustes de un plugin.
+
 ## Limitaciones
 
 - No lleva texto dentro (on/off) a propósito: el nombre lo pone el `label`.

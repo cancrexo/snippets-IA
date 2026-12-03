@@ -76,6 +76,65 @@
         .demo-oscuro .fila {
             margin: 0;
         }
+
+        .demo-host {
+            padding: 1rem;
+            border: 1px dashed #8c8f94;
+            border-radius: 0.25rem;
+        }
+
+        .demo-host .fila:last-child {
+            margin: 0;
+        }
+
+        /*
+         * Imita los estilos de checkbox de wp-admin/css/forms.css.
+         * :where() no suma especificidad: el choque es el mismo que en el escritorio.
+         */
+        :where(.demo-host) input[type="checkbox"]:focus {
+            border-color: #1e1e1e;
+            box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+            outline: 2px solid transparent;
+        }
+
+        :where(.demo-host) input[type="checkbox"] {
+            border: 1px solid #1e1e1e;
+            border-radius: 2px;
+            background: #fff;
+            color: #1e1e1e;
+            line-height: 0;
+            height: 1rem;
+            margin: -0.25rem 0.25rem 0 0;
+            outline: 0;
+            text-align: center;
+            width: 1rem;
+            min-width: 1rem;
+            box-shadow: none;
+            transition: 0.05s border-color ease-in-out;
+        }
+
+        :where(.demo-host) input[type="checkbox"]:checked::before {
+            content: "✓";
+            float: left;
+            display: inline-block;
+            vertical-align: middle;
+            margin: -0.1875rem 0 0 -0.25rem;
+            width: 1.3125rem;
+            height: 1.3125rem;
+        }
+
+        @media (max-width: 782px) {
+            :where(.demo-host) input[type="checkbox"]:checked::before {
+                width: 1.875rem;
+                height: 1.875rem;
+                margin: -0.1875rem -0.3125rem;
+            }
+
+            :where(.demo-host) input[type="checkbox"] {
+                height: 1.5625rem;
+                width: 1.5625rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -146,6 +205,21 @@
                 <div class="fila">
                     <input type="checkbox" class="sjb-switch" role="switch" id="oscuro">
                     <label for="oscuro">Sobre fondo oscuro</label>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Con estilos de checkbox del host</h2>
+            <p>Este bloque imita las reglas de checkbox de forms.css: la marca, el margen negativo, el float y el anillo de foco. El interruptor tiene que verse igual que los demás.</p>
+            <div class="demo-host">
+                <div class="fila">
+                    <input type="checkbox" class="sjb-switch" role="switch" id="host-off">
+                    <label for="host-off">Apagado, con estilos del host</label>
+                </div>
+                <div class="fila">
+                    <input type="checkbox" class="sjb-switch" role="switch" id="host-on" checked>
+                    <label for="host-on">Encendido, con estilos del host</label>
                 </div>
             </div>
         </section>
