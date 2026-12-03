@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sjb-switch-css-only — demo</title>
+    <link rel="stylesheet" href="switch.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 4rem 1.25rem 3rem;
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+            color: #212529;
+            background: #fff;
+        }
+
+        main {
+            max-width: 40rem;
+            margin: 0 auto;
+        }
+
+        section {
+            margin: 1.75rem 0;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            margin: 0 0 0.35rem;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 0.75rem;
+        }
+
+        .fila {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            margin: 0 0 0.75rem;
+        }
+
+        label {
+            cursor: pointer;
+        }
+
+        .demo-acento {
+            --sjb-switch-acento: #1f4b3a;
+            padding: 1rem;
+            background: #f4f1ea;
+            border: 1px dashed #1f4b3a;
+            border-radius: 0.25rem;
+        }
+
+        .demo-acento .fila {
+            margin: 0;
+        }
+
+        .demo-grande {
+            font-size: 1.5rem;
+        }
+
+        .demo-oscuro {
+            --sjb-switch-fondo: #3c434a;
+            padding: 1rem;
+            background: #1d2327;
+            color: #f0f0f1;
+            border-radius: 0.25rem;
+        }
+
+        .demo-oscuro .fila {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>sjb-switch-css-only</h1>
+        <p>Tab llega al interruptor y la barra espaciadora lo cambia. El dibujo sale de <code>switch.css</code>, sin JavaScript.</p>
+
+        <section>
+            <h2>Apagado y encendido</h2>
+            <p>Cada uno con su label. El segundo llega marcado.</p>
+            <div class="fila">
+                <input type="checkbox" class="sjb-switch" role="switch" id="apagado">
+                <label for="apagado">Avisos apagados</label>
+            </div>
+            <div class="fila">
+                <input type="checkbox" class="sjb-switch" role="switch" id="encendido" checked>
+                <label for="encendido">Avisos encendidos</label>
+            </div>
+        </section>
+
+        <section>
+            <h2>Con descripción</h2>
+            <p>El input apunta al párrafo con aria-describedby.</p>
+            <div class="fila">
+                <input type="checkbox" class="sjb-switch" role="switch" id="analitica" aria-describedby="analitica-desc">
+                <label for="analitica">Analítica</label>
+            </div>
+            <p id="analitica-desc">Mide las visitas de la web.</p>
+        </section>
+
+        <section>
+            <h2>Desactivados</h2>
+            <p>Uno apagado y otro encendido. Los dos llevan disabled.</p>
+            <div class="fila">
+                <input type="checkbox" class="sjb-switch" role="switch" id="bloqueado-off" disabled>
+                <label for="bloqueado-off">No se puede activar</label>
+            </div>
+            <div class="fila">
+                <input type="checkbox" class="sjb-switch" role="switch" id="bloqueado-on" checked disabled>
+                <label for="bloqueado-on">Obligatorio, encendido</label>
+            </div>
+        </section>
+
+        <section>
+            <h2>Acento del contenedor</h2>
+            <p>Este bloque redefine --sjb-switch-acento. El resto de la página sigue con el azul por defecto.</p>
+            <div class="demo-acento">
+                <div class="fila">
+                    <input type="checkbox" class="sjb-switch" role="switch" id="acento" checked>
+                    <label for="acento">Color del proyecto</label>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Más grande</h2>
+            <p>El contenedor sube el font-size y el interruptor escala en em.</p>
+            <div class="demo-grande fila">
+                <input type="checkbox" class="sjb-switch" role="switch" id="grande">
+                <label for="grande">Tamaño del texto</label>
+            </div>
+        </section>
+
+        <section>
+            <h2>Fondo oscuro</h2>
+            <p>El bloque cambia --sjb-switch-fondo para que el carril apagado se distinga del fondo.</p>
+            <div class="demo-oscuro">
+                <div class="fila">
+                    <input type="checkbox" class="sjb-switch" role="switch" id="oscuro">
+                    <label for="oscuro">Sobre fondo oscuro</label>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
