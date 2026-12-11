@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sjb-confirm — demo</title>
+    <link rel="stylesheet" href="confirm.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 4rem 1.25rem 3rem;
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+            color: #212529;
+            background: #fff;
+        }
+
+        main {
+            max-width: 40rem;
+            margin: 0 auto;
+        }
+
+        section {
+            margin: 1.75rem 0;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            margin: 0 0 0.35rem;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 0.75rem;
+        }
+
+        .resultado {
+            margin-left: 0.75rem;
+            font-family: ui-monospace, monospace;
+        }
+
+        .demo-host {
+            padding: 1rem;
+            border: 1px dashed #8c8f94;
+            border-radius: 0.25rem;
+        }
+
+        .demo-host p:last-child {
+            margin: 0;
+        }
+
+        /*
+         * Imita los estilos de botón de wp-includes/css/buttons.css
+         * y el selector button de wp-admin/css/forms.css.
+         * :where() no suma especificidad: el choque es el mismo que en el escritorio.
+         * Van sobre body porque el diálogo se añade ahí, fuera de esta sección.
+         */
+        :where(body) button {
+            box-sizing: border-box;
+            display: inline-block;
+            margin: 0 0.25rem 0 0;
+            padding: 0 10px;
+            min-height: 30px;
+            border: 1px solid #2271b1;
+            border-radius: 3px;
+            background: #f6f7f7;
+            color: #2271b1;
+            box-shadow: none;
+            font-size: 13px;
+            line-height: 2.15384615;
+            vertical-align: top;
+            cursor: pointer;
+        }
+
+        :where(body) button:hover {
+            background: #f0f0f1;
+            border-color: #0a4b78;
+            color: #0a4b78;
+        }
+
+        :where(body) button:focus {
+            background: #f6f7f7;
+            border-color: #3582c4;
+            color: #0a4b78;
+            box-shadow: 0 0 0 1px #3582c4;
+            outline: 2px solid transparent;
+            outline-offset: 0;
+        }
+
+        :where(body) .button,
+        :where(body) .button:hover,
+        :where(body) .button:focus {
+            background: #f6f7f7;
+            color: #2271b1;
+        }
+
+        :where(body) .button:focus {
+            border-color: #3582c4;
+            color: #0a4b78;
+            box-shadow: 0 0 0 1px #3582c4;
+            outline: 2px solid transparent;
+            outline-offset: 0;
+        }
+
+        /* Los lanzadores de la demo no son el botón del host: recuperan el estilo de la página. */
+        button.demo-lanzar,
+        button.demo-lanzar:hover,
+        button.demo-lanzar:focus,
+        button.demo-lanzar:active {
+            margin: 0;
+            padding: 0.4rem 0.75rem;
+            min-height: 0;
+            border: 1px solid #adb5bd;
+            border-radius: 0.25rem;
+            background: #fff;
+            color: inherit;
+            box-shadow: none;
+            font: inherit;
+            line-height: 1.4;
+            vertical-align: middle;
+        }
+
+        button.demo-lanzar:focus-visible {
+            outline: 2px solid #2271b1;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>sjb-confirm</h1>
+        <p>Aceptar devuelve true. Cancelar, Escape o un clic en el fondo devuelven false. El resultado se escribe al lado del botón. El diálogo sale de <code>confirm.js</code> y <code>confirm.css</code>.</p>
+
+        <section>
+            <h2>Forma simple</h2>
+            <p>Solo una cadena. No hay título.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="simple">Preguntar</button>
+                <span id="simple-resultado" class="resultado" aria-live="polite"></span>
+            </p>
+        </section>
+
+        <section>
+            <h2>Con título</h2>
+            <p>Forma completa: título, texto y rótulos propios.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="completo">Preguntar con título</button>
+                <span id="completo-resultado" class="resultado" aria-live="polite"></span>
+            </p>
+        </section>
+
+        <section>
+            <h2>Acción peligrosa</h2>
+            <p>peligro: true. El botón de aceptar va en rojo y el foco inicial está en cancelar.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="peligro">Borrar</button>
+                <span id="peligro-resultado" class="resultado" aria-live="polite"></span>
+            </p>
+        </section>
+
+        <section>
+            <h2>Dos llamadas seguidas</h2>
+            <p>La segunda espera a que cierres la primera. No se abren a la vez.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="cola">Abrir dos</button>
+                <span id="cola-resultado" class="resultado" aria-live="polite"></span>
+            </p>
+        </section>
+
+        <section>
+            <h2>Texto con salto de línea</h2>
+            <p>La cadena lleva un \n. Tienen que verse dos líneas.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="saltos">Ver el salto</button>
+                <span id="saltos-resultado" class="resultado" aria-live="polite"></span>
+            </p>
+        </section>
+
+        <section>
+            <h2>Texto con etiquetas HTML</h2>
+            <p>Las etiquetas tienen que verse como texto, no interpretarse.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="html">Ver el texto</button>
+                <span id="html-resultado" class="resultado" aria-live="polite"></span>
+            </p>
+        </section>
+
+        <section>
+            <h2>Con estilos de botón del host</h2>
+            <p>Este bloque imita las reglas de botón de buttons.css y forms.css: fondo, borde, sombra, altura mínima, line-height, margen y anillo de foco. Van sobre body, con :where() para no subir la especificidad, porque el diálogo se añade a body y no dentro de la sección. El botón de aquí lleva la clase button y sí debe verse como el de wp-admin. Los del diálogo, no.</p>
+            <div class="demo-host">
+                <p>
+                    <button type="button" class="button" id="host">Borrar desde el host</button>
+                    <span id="host-resultado" class="resultado" aria-live="polite"></span>
+                </p>
+            </div>
+        </section>
+    </main>
+    <script src="confirm.js"></script>
+    <script>
+        const escribir = (id, valor) => {
+            document.getElementById(id).textContent = String(valor);
+        };
+
+        document.getElementById('simple').addEventListener('click', () => {
+            sjbConfirm('¿Borrar esta entrada?').then((aceptado) => {
+                escribir('simple-resultado', aceptado);
+            });
+        });
+
+        document.getElementById('completo').addEventListener('click', () => {
+            sjbConfirm({
+                titulo: 'Borrar la entrada',
+                texto: 'Se quita de la lista. No se puede deshacer.',
+                aceptar: 'Borrar',
+                cancelar: 'Conservar'
+            }).then((aceptado) => {
+                escribir('completo-resultado', aceptado);
+            });
+        });
+
+        document.getElementById('peligro').addEventListener('click', () => {
+            sjbConfirm({
+                titulo: 'Borrar la entrada',
+                texto: 'Esta acción no se puede deshacer.',
+                aceptar: 'Borrar',
+                peligro: true
+            }).then((aceptado) => {
+                escribir('peligro-resultado', aceptado);
+            });
+        });
+
+        document.getElementById('cola').addEventListener('click', () => {
+            escribir('cola-resultado', 'Esperando…');
+            const primera = sjbConfirm('Primera pregunta. Ciérrala y saldrá la segunda.');
+            const segunda = sjbConfirm({
+                titulo: 'Segunda',
+                texto: 'Esta esperó a que cerraras la primera.'
+            });
+            Promise.all([primera, segunda]).then(([a, b]) => {
+                escribir('cola-resultado', 'Primera: ' + a + '. Segunda: ' + b + '.');
+            });
+        });
+
+        document.getElementById('saltos').addEventListener('click', () => {
+            sjbConfirm('Primera línea.\nSegunda línea.').then((aceptado) => {
+                escribir('saltos-resultado', aceptado);
+            });
+        });
+
+        document.getElementById('html').addEventListener('click', () => {
+            sjbConfirm('Esto es texto: <strong>negrita</strong>, no HTML.').then((aceptado) => {
+                escribir('html-resultado', aceptado);
+            });
+        });
+
+        document.getElementById('host').addEventListener('click', () => {
+            sjbConfirm({
+                titulo: 'Borrar la entrada',
+                texto: 'Los botones de este diálogo no deben parecerse al botón que lo abrió.',
+                aceptar: 'Borrar'
+            }).then((aceptado) => {
+                escribir('host-resultado', aceptado);
+            });
+        });
+    </script>
+</body>
+</html>
