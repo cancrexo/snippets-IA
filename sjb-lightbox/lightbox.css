@@ -76,23 +76,18 @@ dialog.sjb-lightbox:focus-visible {
     outline: none;
 }
 
+/*
+ * El ::backdrop del navegador trae su propio velo. Si aquí se repite
+ * --sjb-lightbox-fondo, un semitransparente se suma dos veces (un 50 %
+ * se ve cerca de un 75 %). Transparente, la opacidad que se ve es la
+ * del diálogo, que es donde están el color y el backdrop-filter.
+ */
 dialog.sjb-lightbox::backdrop {
-    background: var(--sjb-lightbox-fondo);
-    /* Sin este fundido, el oscuro de detrás no bajaría con el diálogo. */
-    opacity: 0;
-    transition: opacity var(--sjb-lightbox-apertura) ease;
-}
-
-dialog.sjb-lightbox[open]::backdrop {
-    opacity: 1;
+    background: transparent;
 }
 
 @starting-style {
     dialog.sjb-lightbox[open] {
-        opacity: 0;
-    }
-
-    dialog.sjb-lightbox[open]::backdrop {
         opacity: 0;
     }
 }
@@ -302,8 +297,7 @@ dialog.sjb-lightbox button.sjb-lightbox__btn:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    dialog.sjb-lightbox,
-    dialog.sjb-lightbox::backdrop {
+    dialog.sjb-lightbox {
         transition: none;
     }
 

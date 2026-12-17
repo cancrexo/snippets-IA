@@ -92,10 +92,12 @@ Están declaradas en `dialog.sjb-lightbox`. El diálogo no hereda las de la pág
 
 La de la ría abre con un azul oscuro. La del patio, con un marrón semitransparente y la página desenfocada detrás. Una galería sin estas dos variables usa el fondo de la tabla y ningún desenfoque.
 
+El color se pinta una sola vez, en el diálogo. El `::backdrop` queda transparente: el del navegador ya trae un velo, y si además lleva `--sjb-lightbox-fondo` las dos capas se suman (un 50 % se ve cerca de un 75 %). El desenfoque (`backdrop-filter`) sigue en el diálogo, así que entra y sale con el mismo fundido de opacidad.
+
 | Variable | Por defecto | Qué pinta |
 | --- | --- | --- |
-| `--sjb-lightbox-fondo` | `rgba(0, 0, 0, 0.94)` | Fondo de la capa y del backdrop. También en el contenedor de cada galería |
-| `--sjb-lightbox-desenfoque` | `0px` | Desenfoque de lo que queda detrás del diálogo (`backdrop-filter: blur`). También en el contenedor. Con `0px` no se nota |
+| `--sjb-lightbox-fondo` | `rgba(0, 0, 0, 0.94)` | Fondo del diálogo, una sola capa. El `::backdrop` es transparente, para que esta opacidad sea la que se ve. También en el contenedor de cada galería |
+| `--sjb-lightbox-desenfoque` | `0px` | Desenfoque de lo que queda detrás del diálogo (`backdrop-filter` en el diálogo). También en el contenedor. Con `0px` no se nota |
 | `--sjb-lightbox-texto` | `#fff` | Contador, pie, error y trazo del indicador de carga |
 | `--sjb-lightbox-boton` | `#fff` | Icono y borde de los botones, y color del anillo si no cambias el foco |
 | `--sjb-lightbox-boton-fondo` | `rgba(0, 0, 0, 0.45)` | Fondo de los botones |
@@ -106,7 +108,7 @@ La de la ría abre con un azul oscuro. La del patio, con un marrón semitranspar
 | `--sjb-lightbox-cambio` | `0.25s` | Fundido de cada foto, al abrir y al pasar a otra, y ampliación de 0.97 a 1 con `scale` (no pisa el `transform` del arrastre) |
 | `--sjb-lightbox-foco` | `#fff` | Anillo de `:focus-visible` |
 
-La salida animada (el diálogo sigue a la vista mientras la opacidad baja a 0) funciona en Chrome y Edge 117+ y en Opera 103+. Hace falta `transition-behavior: allow-discrete` en `display` y en `overlay`, y `overlay` solo lo implementa Chromium: es lo que mantiene el diálogo en la capa superior hasta que acaba el fundido. Safari, aunque transiciona `display` desde la versión 18, y Firefox no tienen `overlay`, así que allí la capa desaparece al instante. La entrada, con `@starting-style`, llega más lejos: Chrome y Edge 117+, Safari 17.5+ y Firefox 129+. Sin estas piezas, o si el navegador descarta lo que no entiende, abrir y cerrar no se rompe: queda como antes, sin animación. El cierre sigue siendo el del diálogo (botón, Escape, clic fuera de la foto o gesto): no hay que esperar al final del fundido.
+La salida animada (el diálogo sigue a la vista mientras la opacidad baja a 0; el `::backdrop` es transparente y no tiene fundido propio) funciona en Chrome y Edge 117+ y en Opera 103+. Hace falta `transition-behavior: allow-discrete` en `display` y en `overlay`, y `overlay` solo lo implementa Chromium: es lo que mantiene el diálogo en la capa superior hasta que acaba el fundido. Safari, aunque transiciona `display` desde la versión 18, y Firefox no tienen `overlay`, así que allí la capa desaparece al instante. La entrada, con `@starting-style`, llega más lejos: Chrome y Edge 117+, Safari 17.5+ y Firefox 129+. Sin estas piezas, o si el navegador descarta lo que no entiende, abrir y cerrar no se rompe: queda como antes, sin animación. El cierre sigue siendo el del diálogo (botón, Escape, clic fuera de la foto o gesto): no hay que esperar al final del fundido.
 
 ## Marcado
 
