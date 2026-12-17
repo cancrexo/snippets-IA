@@ -1,0 +1,66 @@
+/*
+ * sjb-recorte-mano
+ * Borde irregular, como recortado a mano, en los cuatro lados de una foto o un vídeo.
+ * Autor: Daniel "Cancrexo" Prol <cancrexo@gmail.com>
+ * Fecha: 2026-12-17
+ */
+
+/*
+ * Cuatro semiplanos con la misma onda (periodo 480, extremos a la misma altura).
+ * Se cruzan, y la esquina es el corte de las dos ondas. 8 px es la banda de
+ * 9 unidades: el temblor visible queda en unos 3.7 px. El relleno se corta
+ * 8 unidades antes del fondo del SVG; si llega al borde, al repetir asoma
+ * un píxel opaco. Sin crispEdges: el antialiasing suaviza la onda.
+ * .sjb-recorte va en el propio img, video o picture, o en un contenedor
+ * (figure, div, span): entonces el borde llega a los img y video de dentro.
+ * Las variables viven en la clase, no en :root, para poder cambiar el grosor
+ * en cada elemento. La profundidad se calcula en el elemento enmascarado,
+ * en px enteros: si el grosor cambia ahí, se recalcula. En :root se quedaría
+ * con el de la raíz.
+ */
+.sjb-recorte {
+    --sjb-recorte-grosor: 8px;
+    --sjb-recorte-arriba: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' width='480' height='4000' viewBox='0 0 480 4000'><path fill='%23000' transform='translate(0 9) scale(1 -1)' d='M0 0H480V3.4Q468 6.2 456 3.8Q442 1.4 428 5.2Q412 7.6 396 4.4Q378 1.2 362 4.8Q344 7.4 326 3.2Q308 1.6 290 6.4Q272 7.8 254 3.6Q236 1.2 218 5.6Q200 7.2 182 4Q164 1.4 146 6Q128 7.6 110 3.4Q92 1.2 74 5.2Q56 7.4 38 4.2Q20 2 0 3.4V0Z'/><rect fill='%23000' x='0' y='8' width='480' height='3984'/></svg>");
+    --sjb-recorte-abajo: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' width='480' height='4000' viewBox='0 0 480 4000'><g transform='translate(0 4000) scale(1 -1)'><path fill='%23000' transform='translate(0 9) scale(1 -1)' d='M0 0H480V3.4Q468 6.2 456 3.8Q442 1.4 428 5.2Q412 7.6 396 4.4Q378 1.2 362 4.8Q344 7.4 326 3.2Q308 1.6 290 6.4Q272 7.8 254 3.6Q236 1.2 218 5.6Q200 7.2 182 4Q164 1.4 146 6Q128 7.6 110 3.4Q92 1.2 74 5.2Q56 7.4 38 4.2Q20 2 0 3.4V0Z'/><rect fill='%23000' x='0' y='8' width='480' height='3984'/></g></svg>");
+    --sjb-recorte-izquierda: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' width='4000' height='480' viewBox='0 0 4000 480'><g transform='translate(0 480) rotate(-90)'><path fill='%23000' transform='translate(0 9) scale(1 -1)' d='M0 0H480V3.4Q468 6.2 456 3.8Q442 1.4 428 5.2Q412 7.6 396 4.4Q378 1.2 362 4.8Q344 7.4 326 3.2Q308 1.6 290 6.4Q272 7.8 254 3.6Q236 1.2 218 5.6Q200 7.2 182 4Q164 1.4 146 6Q128 7.6 110 3.4Q92 1.2 74 5.2Q56 7.4 38 4.2Q20 2 0 3.4V0Z'/><rect fill='%23000' x='0' y='8' width='480' height='3984'/></g></svg>");
+    --sjb-recorte-derecha: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' width='4000' height='480' viewBox='0 0 4000 480'><g transform='translate(4000 0) rotate(90)'><path fill='%23000' transform='translate(0 9) scale(1 -1)' d='M0 0H480V3.4Q468 6.2 456 3.8Q442 1.4 428 5.2Q412 7.6 396 4.4Q378 1.2 362 4.8Q344 7.4 326 3.2Q308 1.6 290 6.4Q272 7.8 254 3.6Q236 1.2 218 5.6Q200 7.2 182 4Q164 1.4 146 6Q128 7.6 110 3.4Q92 1.2 74 5.2Q56 7.4 38 4.2Q20 2 0 3.4V0Z'/><rect fill='%23000' x='0' y='8' width='480' height='3984'/></g></svg>");
+}
+
+.sjb-recorte:is(img, video),
+.sjb-recorte :is(img, video) {
+    --sjb-recorte-profundidad: round(calc(var(--sjb-recorte-grosor) * 4000 / 9), 1px);
+    -webkit-mask-image:
+        var(--sjb-recorte-arriba),
+        var(--sjb-recorte-abajo),
+        var(--sjb-recorte-izquierda),
+        var(--sjb-recorte-derecha);
+    mask-image:
+        var(--sjb-recorte-arriba),
+        var(--sjb-recorte-abajo),
+        var(--sjb-recorte-izquierda),
+        var(--sjb-recorte-derecha);
+    -webkit-mask-position:
+        left 50px top,
+        left 118px bottom,
+        left top 332px,
+        right top 188px;
+    mask-position:
+        left 50px top,
+        left 118px bottom,
+        left top 332px,
+        right top 188px;
+    -webkit-mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    -webkit-mask-size:
+        480px var(--sjb-recorte-profundidad),
+        480px var(--sjb-recorte-profundidad),
+        var(--sjb-recorte-profundidad) 480px,
+        var(--sjb-recorte-profundidad) 480px;
+    mask-size:
+        480px var(--sjb-recorte-profundidad),
+        480px var(--sjb-recorte-profundidad),
+        var(--sjb-recorte-profundidad) 480px,
+        var(--sjb-recorte-profundidad) 480px;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}

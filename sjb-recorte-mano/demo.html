@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sjb-recorte-mano — demo</title>
+    <link rel="stylesheet" href="recorte-mano.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 4rem 1.25rem 3rem;
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+            color: #f4f1ea;
+            background: #1f4b3a;
+        }
+
+        main {
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+
+        section {
+            margin: 1.75rem 0;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            margin: 0 0 0.35rem;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 0.75rem;
+        }
+
+        code {
+            font-family: ui-monospace, monospace;
+            font-size: 0.92em;
+        }
+
+        .fila {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem 1.5rem;
+            align-items: flex-end;
+        }
+
+        figure,
+        .marco {
+            margin: 0;
+        }
+
+        figcaption,
+        .leyenda {
+            margin-top: 0.35rem;
+            font-size: 0.85rem;
+        }
+
+        .fila img,
+        .fila video {
+            display: block;
+            width: 220px;
+            height: auto;
+            max-width: 100%;
+            background: #1f4b3a;
+        }
+
+        .grosor-4 {
+            --sjb-recorte-grosor: 4px;
+        }
+
+        .grosor-16 {
+            --sjb-recorte-grosor: 16px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>sjb-recorte-mano</h1>
+        <p>Borde irregular en los cuatro lados. El fondo verde se ve a propósito: si no contrasta, el recorte no se aprecia.</p>
+
+        <section>
+            <h2>Foto directa</h2>
+            <p>La clase va en el propio <code>img</code>.</p>
+            <div class="fila">
+                <div>
+                    <img class="sjb-recorte" id="foto-directa" src="img/foto.png" width="320" height="320" alt="Degradado de prueba, recorte directo">
+                    <p class="leyenda"><code>img.sjb-recorte</code></p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Foto dentro de figure</h2>
+            <p>La clase va en el contenedor y el borde llega a la foto de dentro.</p>
+            <div class="fila">
+                <figure class="sjb-recorte" id="foto-figure">
+                    <img src="img/foto.png" width="320" height="320" alt="Degradado de prueba, recorte en el figure">
+                    <figcaption>El pie no se recorta: la máscara está en la foto.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>Vídeo en bucle directo</h2>
+            <p>La clase va en el propio <code>video</code>. Sin audio, en bucle.</p>
+            <div class="fila">
+                <div>
+                    <video class="sjb-recorte" id="video-directo" src="img/prueba.mp4" width="320" height="320" autoplay muted loop playsinline></video>
+                    <p class="leyenda"><code>video.sjb-recorte</code></p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Vídeo dentro de un contenedor</h2>
+            <p>La clase va en el <code>div</code> y el borde llega al vídeo de dentro.</p>
+            <div class="fila">
+                <div class="sjb-recorte marco" id="video-marco">
+                    <video src="img/prueba.mp4" width="320" height="320" autoplay muted loop playsinline></video>
+                    <p class="leyenda">El texto de debajo no se recorta.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>La misma foto, tres grosores</h2>
+            <p>4 px, el defecto de 8 px y 16 px. Se cambia <code>--sjb-recorte-grosor</code> en cada foto.</p>
+            <div class="fila">
+                <div>
+                    <img class="sjb-recorte grosor-4" id="grosor-4" src="img/foto.png" width="320" height="320" alt="La misma foto con recorte de 4 px">
+                    <p class="leyenda">4 px</p>
+                </div>
+                <div>
+                    <img class="sjb-recorte" id="grosor-8" src="img/foto.png" width="320" height="320" alt="La misma foto con recorte de 8 px">
+                    <p class="leyenda">8 px</p>
+                </div>
+                <div>
+                    <img class="sjb-recorte grosor-16" id="grosor-16" src="img/foto.png" width="320" height="320" alt="La misma foto con recorte de 16 px">
+                    <p class="leyenda">16 px</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

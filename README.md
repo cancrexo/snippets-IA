@@ -7,3 +7,4 @@ Almacén de snippets reutilizables entre proyectos. Cada carpeta es un snippet i
 - [sjb-confirm](sjb-confirm/) — Confirmación con promesa sobre el <dialog> nativo, con un JS mínimo.
 - [sjb-lightbox](sjb-lightbox/) — Capa ligera para galerías de fotos sobre el <dialog> nativo, sin dependencias.
 - [sjb-masonry](sjb-masonry/) — Galería masonry ligera, en orden por filas, sin dependencias.
+- [sjb-recorte-mano](sjb-recorte-mano/) — Borde irregular, como recortado a mano, para fotos y vídeos, solo con CSS.
