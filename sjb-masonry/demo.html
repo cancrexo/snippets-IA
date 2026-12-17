@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sjb-masonry — demo</title>
+    <link rel="stylesheet" href="masonry.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 1.25rem;
+            font-family: system-ui, sans-serif;
+            line-height: 1.4;
+            color: #212529;
+            background: #fff;
+        }
+
+        h1 {
+            margin: 0 0 0.35rem;
+            font-size: 1.35rem;
+        }
+
+        p {
+            margin: 0 0 1rem;
+            max-width: 40rem;
+        }
+
+        code {
+            font-family: ui-monospace, monospace;
+            font-size: 0.92em;
+        }
+
+        /* El número va encima de la foto: no suma alto al masonry. */
+        .wp-block-image {
+            position: relative;
+        }
+
+        .demo-n {
+            position: absolute;
+            top: 0.4rem;
+            left: 0.45rem;
+            min-width: 1.6rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 0.3rem;
+            background: #fff;
+            color: #212529;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .wp-block-image figcaption {
+            margin: 0;
+            padding: 0.45rem 0.6rem 0.55rem;
+            background: #f4f1ea;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>sjb-masonry</h1>
+    <p>Diez fotos con el marcado del bloque Galería. El número es el orden del HTML: en la primera fila se lee de izquierda a derecha. Sin JavaScript queda una rejilla alineada. La segunda llamada a <code>sjbMasonry</code> no debe crear otro observador.</p>
+
+    <figure class="wp-block-gallery has-nested-images sjb-masonry">
+        <figure class="wp-block-image">
+            <a href="img/01.svg">
+                <img src="img/01.svg" width="1200" height="750" alt="1">
+            </a>
+            <span class="demo-n">1</span>
+        </figure>
+        <figure class="wp-block-image">
+            <a href="img/02.svg">
+                <img src="img/02.svg" width="720" height="1100" alt="2">
+            </a>
+            <span class="demo-n">2</span>
+        </figure>
+        <figure class="wp-block-image">
+            <a href="img/03.svg">
+                <img src="img/03.svg" width="900" height="900" alt="3">
+            </a>
+            <span class="demo-n">3</span>
+            <figcaption>Patio interior</figcaption>
+        </figure>
+        <figure class="wp-block-image">
+            <a href="img/04.svg">
+                <img src="img/04.svg" width="1400" height="560" alt="4">
+            </a>
+            <span class="demo-n">4</span>
+        </figure>
+        <figure class="wp-block-image">
+            <a href="img/05.svg">
+                <img src="img/05.svg" width="640" height="1280" alt="5">
+            </a>
+            <span class="demo-n">5</span>
+        </figure>
+        <figure class="wp-block-image">
+            <a href="img/06.svg">
+                <img src="img/06.svg" width="1100" height="700" alt="6">
+            </a>
+            <span class="demo-n">6</span>
+        </figure>
+        <figure class="wp-block-image">
+            <a href="img/07.svg">
+                <img src="img/07.svg" width="700" height="980" alt="7">
+            </a>
+            <span class="demo-n">7</span>
+        </figure>
+        <figure class="wp-block-image">
+            <a href="img/08.svg">
+                <img src="img/08.svg" width="800" height="800" alt="8">
+            </a>
+            <span class="demo-n">8</span>
+            <figcaption>Habitación que da al jardín, con luz de tarde y la ventana abierta.</figcaption>
+        </figure>
+        <figure class="wp-block-image">
+            <a href="img/09.svg">
+                <img src="img/09.svg" width="1500" height="620" alt="9">
+            </a>
+            <span class="demo-n">9</span>
+        </figure>
+        <figure class="wp-block-image">
+            <a href="img/10.svg">
+                <img src="img/10.svg" width="760" height="1040" alt="10">
+            </a>
+            <span class="demo-n">10</span>
+        </figure>
+    </figure>
+
+    <script src="masonry.js"></script>
+    <script>
+        sjbMasonry('figure.wp-block-gallery');
+        sjbMasonry('figure.wp-block-gallery');
+    </script>
+</body>
+</html>

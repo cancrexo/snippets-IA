@@ -1,0 +1,282 @@
+/*
+ * sjb-lightbox
+ * Capa a pantalla completa sobre el <dialog> nativo.
+ * Colores, tamaños y tiempos: variables en .sjb-lightbox.
+ * Autor: Daniel "Cancrexo" Prol <cancrexo@gmail.com>
+ * Fecha: 2026-12-17
+ */
+
+/*
+ * dialog.sjb-lightbox gana al diálogo del navegador y a un `dialog` del proyecto.
+ * [open] hace falta para display: el UA oculta el dialog cerrado con display:none.
+ */
+dialog.sjb-lightbox {
+    --sjb-lightbox-fondo: rgba(0, 0, 0, 0.94);
+    --sjb-lightbox-texto: #fff;
+    --sjb-lightbox-boton: #fff;
+    --sjb-lightbox-boton-fondo: rgba(0, 0, 0, 0.45);
+    --sjb-lightbox-boton-tamano: 2.75rem;
+    --sjb-lightbox-margen: 0.75rem;
+    --sjb-lightbox-duracion: 0.2s;
+    --sjb-lightbox-foco: #fff;
+
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--sjb-lightbox-fondo);
+    color: var(--sjb-lightbox-texto);
+    font: inherit;
+    /* Arriba cabe el cierre. A los lados y abajo, la barra no toca el borde. */
+    padding:
+        calc(env(safe-area-inset-top, 0px) + var(--sjb-lightbox-margen) + var(--sjb-lightbox-boton-tamano))
+        calc(env(safe-area-inset-right, 0px) + var(--sjb-lightbox-margen))
+        calc(env(safe-area-inset-bottom, 0px) + var(--sjb-lightbox-margen))
+        calc(env(safe-area-inset-left, 0px) + var(--sjb-lightbox-margen));
+}
+
+dialog.sjb-lightbox[open] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "vista vista vista"
+        "prev pie next";
+}
+
+dialog.sjb-lightbox:focus,
+dialog.sjb-lightbox:focus-visible {
+    outline: none;
+}
+
+dialog.sjb-lightbox::backdrop {
+    background: var(--sjb-lightbox-fondo);
+}
+
+.sjb-lightbox__vista {
+    grid-area: vista;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0.35rem;
+    touch-action: pan-y pinch-zoom;
+}
+
+.sjb-lightbox__img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.sjb-lightbox__carga,
+.sjb-lightbox__error {
+    position: absolute;
+    pointer-events: none;
+}
+
+.sjb-lightbox__carga {
+    inset: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: auto;
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    border-top-color: var(--sjb-lightbox-texto);
+    border-radius: 50%;
+    animation: sjb-lightbox-giro 0.7s linear infinite;
+}
+
+.sjb-lightbox__error {
+    left: 1rem;
+    right: 1rem;
+    top: 50%;
+    margin: 0;
+    transform: translateY(-50%);
+    text-align: center;
+    line-height: 1.4;
+}
+
+.sjb-lightbox__pie {
+    grid-area: pie;
+    align-self: center;
+    min-width: 0;
+    max-height: 30dvh;
+    overflow: auto;
+    padding: 0.2rem 0.75rem 0.45rem;
+    text-align: center;
+}
+
+.sjb-lightbox__anuncio {
+    min-width: 0;
+}
+
+.sjb-lightbox__contador,
+.sjb-lightbox__leyenda {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    line-height: 1.35;
+}
+
+.sjb-lightbox__contador {
+    font-variant-numeric: tabular-nums;
+}
+
+.sjb-lightbox__leyenda {
+    margin-top: 0.15rem;
+    overflow-wrap: anywhere;
+}
+
+/*
+ * En estrecho, anterior y siguiente van en la barra de abajo para no tapar la foto.
+ * A partir de 40rem pasan al margen lateral de la foto.
+ */
+dialog.sjb-lightbox button.sjb-lightbox__btn--prev {
+    grid-area: prev;
+}
+
+dialog.sjb-lightbox button.sjb-lightbox__btn--next {
+    grid-area: next;
+}
+
+dialog.sjb-lightbox button.sjb-lightbox__btn--cerrar {
+    position: absolute;
+    z-index: 3;
+    top: calc(env(safe-area-inset-top, 0px) + var(--sjb-lightbox-margen));
+    inset-inline-end: calc(env(safe-area-inset-right, 0px) + var(--sjb-lightbox-margen));
+}
+
+/*
+ * button.sjb-lightbox__btn dentro de dialog.sjb-lightbox es (0, 2, 2).
+ * Con :hover o :focus queda (0, 3, 2) y gana a un botón del proyecto
+ * (por ejemplo .wp-core-ui .button:focus, que es (0, 3, 0)). Sin !important.
+ * No repite margin ni position: si no, el :hover pisaría el margen lateral.
+ */
+dialog.sjb-lightbox button.sjb-lightbox__btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    justify-self: center;
+    z-index: 2;
+    width: var(--sjb-lightbox-boton-tamano);
+    height: var(--sjb-lightbox-boton-tamano);
+    min-width: var(--sjb-lightbox-boton-tamano);
+    min-height: var(--sjb-lightbox-boton-tamano);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--sjb-lightbox-boton);
+    border-radius: 999px;
+    background: var(--sjb-lightbox-boton-fondo);
+    color: var(--sjb-lightbox-boton);
+    box-shadow: none;
+    font: inherit;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+dialog.sjb-lightbox button.sjb-lightbox__btn:hover,
+dialog.sjb-lightbox button.sjb-lightbox__btn:active,
+dialog.sjb-lightbox button.sjb-lightbox__btn:focus {
+    border: 1px solid var(--sjb-lightbox-boton);
+    background: var(--sjb-lightbox-boton-fondo);
+    color: var(--sjb-lightbox-boton);
+    box-shadow: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+dialog.sjb-lightbox button.sjb-lightbox__btn svg {
+    display: block;
+    width: 1.35rem;
+    height: 1.35rem;
+    pointer-events: none;
+}
+
+dialog.sjb-lightbox button.sjb-lightbox__btn:focus-visible {
+    outline: 2px solid var(--sjb-lightbox-foco);
+    outline-offset: 2px;
+}
+
+dialog.sjb-lightbox button.sjb-lightbox__btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    dialog.sjb-lightbox button.sjb-lightbox__btn:hover:not(:disabled) {
+        filter: brightness(1.35);
+    }
+}
+
+@media (min-width: 40rem) {
+    dialog.sjb-lightbox[open] {
+        grid-template-areas:
+            "vista vista vista"
+            "pie pie pie";
+    }
+
+    dialog.sjb-lightbox button.sjb-lightbox__btn--prev,
+    dialog.sjb-lightbox button.sjb-lightbox__btn--next {
+        grid-area: vista;
+        align-self: center;
+    }
+
+    /* El padding del dialog ya los separa del borde. Otro margin lo sumaría. */
+    dialog.sjb-lightbox button.sjb-lightbox__btn--prev {
+        justify-self: start;
+    }
+
+    dialog.sjb-lightbox button.sjb-lightbox__btn--next {
+        justify-self: end;
+    }
+
+    .sjb-lightbox__vista {
+        padding-inline-start: calc(var(--sjb-lightbox-boton-tamano) + 0.85rem);
+        padding-inline-end: calc(var(--sjb-lightbox-boton-tamano) + 0.85rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sjb-lightbox__img {
+        transition: none;
+    }
+
+    .sjb-lightbox__carga {
+        animation: none;
+        border-color: var(--sjb-lightbox-texto);
+    }
+}
+
+@keyframes sjb-lightbox-giro {
+    to {
+        transform: rotate(360deg);
+    }
+}

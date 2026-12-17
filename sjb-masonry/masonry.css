@@ -1,0 +1,65 @@
+/*
+ * sjb-masonry
+ * Rejilla por filas. Con .sjb-masonry--activo el JS reparte el alto.
+ * Sin esa clase es una rejilla normal, sin huecos raros.
+ * Autor: Daniel "Cancrexo" Prol <cancrexo@gmail.com>
+ * Fecha: 2026-12-17
+ */
+
+.sjb-masonry {
+    --sjb-masonry-columnas: 3;
+    --sjb-masonry-hueco: 1rem;
+    --sjb-masonry-fila: 4px;
+
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(var(--sjb-masonry-columnas), 1fr);
+    gap: var(--sjb-masonry-hueco);
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sjb-masonry > * {
+    min-width: 0;
+    margin: 0;
+}
+
+.sjb-masonry a {
+    display: block;
+}
+
+.sjb-masonry img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+}
+
+/*
+ * Una media query no admite variables CSS.
+ * 50rem (800px con la raíz a 16px) y 30rem (480px): cámbialos aquí.
+ * El de 30rem va detrás: si no, el de 50rem lo pisaría.
+ */
+@media (max-width: 50rem) {
+    .sjb-masonry {
+        --sjb-masonry-columnas: 2;
+    }
+}
+
+@media (max-width: 30rem) {
+    .sjb-masonry {
+        --sjb-masonry-columnas: 1;
+    }
+}
+
+/*
+ * row-gap a 0: el hueco vertical lo mete el JS dentro del span.
+ * Con row-gap real y filas de 4px, el resto llega a fila + hueco
+ * y la distancia entre fotos deja de ser pareja.
+ */
+.sjb-masonry.sjb-masonry--activo {
+    grid-auto-rows: var(--sjb-masonry-fila);
+    row-gap: 0;
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sjb-lightbox — demo</title>
+    <link rel="stylesheet" href="lightbox.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 4rem 1.25rem 3rem;
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+            color: #212529;
+            background: #fff;
+        }
+
+        main {
+            max-width: 52rem;
+            margin: 0 auto;
+        }
+
+        section {
+            margin: 1.75rem 0;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            margin: 0 0 0.35rem;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 0.75rem;
+        }
+
+        code {
+            font-family: ui-monospace, monospace;
+            font-size: 0.92em;
+        }
+
+        /*
+         * Rejilla solo de esta demo. El snippet no pinta la galería.
+         * object-fit: cover recorta la miniatura; la capa tiene que mostrar la foto entera.
+         */
+        .wp-block-gallery,
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+            gap: 0.75rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wp-block-gallery figure,
+        .galeria a {
+            margin: 0;
+        }
+
+        .wp-block-gallery img,
+        .galeria img {
+            display: block;
+            width: 100%;
+            height: 8.5rem;
+            object-fit: cover;
+            background: #e9ecef;
+        }
+
+        .wp-block-gallery figcaption {
+            margin-top: 0.3rem;
+            font-size: 0.85rem;
+        }
+
+        .demo-no-foto {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 8.5rem;
+            padding: 0.5rem;
+            border: 1px dashed #8c8f94;
+            color: inherit;
+            text-align: center;
+        }
+
+        .demo-scroll {
+            height: 70vh;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>sjb-lightbox</h1>
+        <p>Clic en una miniatura abre la capa. Con Ctrl, Cmd, Mayús, Alt o el botón central, el enlace sigue su camino. Sin JavaScript, el enlace abre el fichero. La rejilla de abajo es de esta página; no forma parte del snippet.</p>
+        <p>Flechas, Inicio y Fin cambian de foto. Escape, el botón de cerrar, un toque en el fondo o un deslizamiento hacia abajo cierran. Un deslizamiento horizontal pasa de foto. La primera galería no hace bucle; la segunda sí. Los SVG llevan <code>data-srcset</code> porque <code>.svg</code> no está en la lista de extensiones. El enlace a <code>img/no-existe.jpg</code> sí entra por la extensión y tiene que mostrar el error.</p>
+
+        <section>
+            <h2>Bloque Galería</h2>
+            <p>Marcado de WordPress con enlace al fichero. Hay pie en algunas fotos y <code>data-srcset</code> en los SVG.</p>
+            <figure class="wp-block-gallery has-nested-images columns-default is-cropped">
+                <figure class="wp-block-image">
+                    <a href="img/01-horizontal.svg" data-srcset="img/01-horizontal.svg 800w, img/01-horizontal.svg 1200w" data-sizes="100vw">
+                        <img src="img/01-horizontal.svg" alt="Casa junto a la ría" />
+                    </a>
+                    <figcaption class="wp-element-caption">Horizonte sobre la ría</figcaption>
+                </figure>
+                <figure class="wp-block-image">
+                    <a href="img/02-vertical.svg" data-srcset="img/02-vertical.svg 800w">
+                        <img src="img/02-vertical.svg" alt="Escalera del patio" />
+                    </a>
+                </figure>
+                <figure class="wp-block-image">
+                    <a href="img/03-cuadrada.svg" data-srcset="img/03-cuadrada.svg 1000w">
+                        <img src="img/03-cuadrada.svg" alt="Habitación cuadrada" />
+                    </a>
+                    <figcaption class="wp-element-caption">Patio interior</figcaption>
+                </figure>
+                <figure class="wp-block-image">
+                    <a href="img/no-existe.jpg">
+                        <img src="img/03-cuadrada.svg" alt="Foto que no está" />
+                    </a>
+                    <figcaption class="wp-element-caption">Esta foto no está en el servidor</figcaption>
+                </figure>
+            </figure>
+        </section>
+
+        <section>
+            <h2>Marcado mínimo</h2>
+            <p>Un contenedor y enlaces. Esta galería se abre con <code>bucle: true</code>. El enlace «Ficha» no es una imagen y no abre la capa.</p>
+            <div class="galeria">
+                <a href="img/04-apaisada.svg" data-srcset="img/04-apaisada.svg 1600w" data-sizes="100vw">
+                    <img src="img/04-apaisada.svg" alt="Playa en horizontal">
+                </a>
+                <a href="img/05-vertical.svg" data-srcset="img/05-vertical.svg 720w">
+                    <img src="img/05-vertical.svg" alt="Calle en vertical">
+                </a>
+                <a class="demo-no-foto" href="ficha.html">Ficha (no abre la capa)</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Scroll</h2>
+            <p>Baja hasta el final, abre una foto y comprueba que la página no se mueve. Al cerrar, sigues en el mismo sitio y el foco vuelve a la miniatura de la foto que estabas viendo.</p>
+            <div class="demo-scroll"></div>
+            <p id="ancla-final">Final de la página.</p>
+        </section>
+    </main>
+    <script src="lightbox.js"></script>
+    <script>
+        /* La segunda llamada con el mismo contenedor no debe duplicar el listener. */
+        sjbLightbox('figure.wp-block-gallery');
+        sjbLightbox('figure.wp-block-gallery');
+        sjbLightbox('.galeria', { bucle: true });
+    </script>
+</body>
+</html>
