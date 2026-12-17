@@ -12,7 +12,11 @@
             font-family: system-ui, sans-serif;
             line-height: 1.5;
             color: #212529;
-            background: #fff;
+            background-color: #f6f1e7;
+            background-image:
+                linear-gradient(90deg, rgba(212, 84, 60, 0.45) 0 10px, transparent 10px),
+                linear-gradient(rgba(31, 111, 139, 0.35) 0 10px, transparent 10px);
+            background-size: 2rem 2rem, 2rem 2rem;
         }
 
         main {
@@ -41,6 +45,15 @@
         code {
             font-family: ui-monospace, monospace;
             font-size: 0.92em;
+        }
+
+        /*
+         * Solo la segunda galería. La primera no define estas variables
+         * y la capa usa el fondo casi opaco del snippet, sin desenfoque.
+         */
+        .galeria {
+            --sjb-lightbox-fondo: rgba(16, 24, 38, 0.38);
+            --sjb-lightbox-desenfoque: 6px;
         }
 
         /*
@@ -89,18 +102,40 @@
         .demo-scroll {
             height: 70vh;
         }
+
+        .demo-trasera {
+            display: flex;
+            gap: 0.5rem;
+            margin: 0 0 1.25rem;
+        }
+
+        .demo-trasera span {
+            flex: 1;
+            padding: 0.9rem 0.35rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-align: center;
+            color: #fff;
+        }
+
+        .demo-trasera span:nth-child(1) { background: #d4543c; }
+        .demo-trasera span:nth-child(2) { background: #1f6f8b; }
+        .demo-trasera span:nth-child(3) { background: #e2a322; color: #212529; }
+        .demo-trasera span:nth-child(4) { background: #2f6b4f; }
     </style>
 </head>
 <body>
     <main>
         <h1>sjb-lightbox</h1>
         <p>Clic en una miniatura abre la capa. Con Ctrl, Cmd, Mayús, Alt o el botón central, el enlace sigue su camino. Sin JavaScript, el enlace abre el fichero. La rejilla de abajo es de esta página; no forma parte del snippet.</p>
+        <p>La primera galería abre con el fondo oscuro del snippet. La segunda define el suyo: un azul semitransparente y un desenfoque de 6px, para que se vean las bandas y el tramado de esta página.</p>
+        <p class="demo-trasera" aria-hidden="true"><span>Ría</span><span>Patio</span><span>Playa</span><span>Calle</span></p>
         <p>Flechas, Inicio y Fin cambian de foto. Escape, el botón de cerrar, un toque en el fondo o un deslizamiento hacia abajo cierran. Un deslizamiento horizontal pasa de foto. La primera galería no hace bucle; la segunda sí. Los SVG llevan <code>data-srcset</code> porque <code>.svg</code> no está en la lista de extensiones. El enlace a <code>img/no-existe.jpg</code> sí entra por la extensión y tiene que mostrar el error.</p>
 
         <section>
             <h2>Bloque Galería</h2>
             <p>Marcado de WordPress con enlace al fichero. Hay pie en algunas fotos y <code>data-srcset</code> en los SVG.</p>
-            <figure class="wp-block-gallery has-nested-images columns-default is-cropped">
+            <figure id="galeria-1" class="wp-block-gallery has-nested-images columns-default is-cropped">
                 <figure class="wp-block-image">
                     <a href="img/01-horizontal.svg" data-srcset="img/01-horizontal.svg 800w, img/01-horizontal.svg 1200w" data-sizes="100vw">
                         <img src="img/01-horizontal.svg" alt="Casa junto a la ría" />
@@ -129,8 +164,8 @@
 
         <section>
             <h2>Marcado mínimo</h2>
-            <p>Un contenedor y enlaces. Esta galería se abre con <code>bucle: true</code>. El enlace «Ficha» no es una imagen y no abre la capa.</p>
-            <div class="galeria">
+            <p>Un contenedor y enlaces. Esta galería se abre con <code>bucle: true</code>, el fondo azul semitransparente y el desenfoque. El enlace «Ficha» no es una imagen y no abre la capa.</p>
+            <div id="galeria-2" class="galeria">
                 <a href="img/04-apaisada.svg" data-srcset="img/04-apaisada.svg 1600w" data-sizes="100vw">
                     <img src="img/04-apaisada.svg" alt="Playa en horizontal">
                 </a>

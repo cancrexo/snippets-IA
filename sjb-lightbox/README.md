@@ -66,18 +66,47 @@ Una cadena vacía en un texto vuelve al defecto. `bucle` y `mostrarContador` no 
 
 ## Variables
 
-Están en `dialog.sjb-lightbox`. Para cambiarlas, redefínelas sobre esa misma clase, en el CSS del proyecto, después del snippet. Una variable puesta en un padre no llega: la clase ya trae el valor.
+Están declaradas en `dialog.sjb-lightbox`. El diálogo no hereda las de la página: el resto se redefinen sobre esa misma clase, en el CSS del proyecto y después del snippet.
+
+`--sjb-lightbox-fondo` y `--sjb-lightbox-desenfoque` también se pueden poner en cada contenedor. Al abrir, el snippet lee el valor computado de ese contenedor (vale si lo hereda de un ancestro) y lo copia al diálogo. Si el contenedor no las define, quita la copia y manda el defecto de la tabla. El defecto no está en `:root`: por eso una galería sin la variable no se queda con el fondo de la anterior.
+
+```css
+.galeria-ria {
+    --sjb-lightbox-fondo: rgba(8, 32, 48, 0.78);
+}
+
+.galeria-patio {
+    --sjb-lightbox-fondo: rgba(92, 48, 24, 0.5);
+    --sjb-lightbox-desenfoque: 6px;
+}
+```
+
+```html
+<div class="galeria-ria">
+    <a href="/fotos/ria.jpg"><img src="/fotos/ria-mini.jpg" alt="Ría"></a>
+</div>
+<div class="galeria-patio">
+    <a href="/fotos/patio.jpg"><img src="/fotos/patio-mini.jpg" alt="Patio"></a>
+</div>
+```
+
+La de la ría abre con un azul oscuro. La del patio, con un marrón semitransparente y la página desenfocada detrás. Una galería sin estas dos variables usa el fondo de la tabla y ningún desenfoque.
 
 | Variable | Por defecto | Qué pinta |
 | --- | --- | --- |
-| `--sjb-lightbox-fondo` | `rgba(0, 0, 0, 0.94)` | Fondo de la capa y del backdrop |
+| `--sjb-lightbox-fondo` | `rgba(0, 0, 0, 0.94)` | Fondo de la capa y del backdrop. También en el contenedor de cada galería |
+| `--sjb-lightbox-desenfoque` | `0px` | Desenfoque de lo que queda detrás del diálogo (`backdrop-filter: blur`). También en el contenedor. Con `0px` no se nota |
 | `--sjb-lightbox-texto` | `#fff` | Contador, pie, error y trazo del indicador de carga |
 | `--sjb-lightbox-boton` | `#fff` | Icono y borde de los botones, y color del anillo si no cambias el foco |
 | `--sjb-lightbox-boton-fondo` | `rgba(0, 0, 0, 0.45)` | Fondo de los botones |
 | `--sjb-lightbox-boton-tamano` | `2.75rem` | Lado del botón (44px con la raíz a 16px) |
 | `--sjb-lightbox-margen` | `0.75rem` | Separación mínima de cerrar, anterior y siguiente respecto al borde, sumada a `env(safe-area-inset-*)` del lado que tocan |
 | `--sjb-lightbox-duracion` | `0.2s` | Vuelta de la foto si el dedo no llega al umbral |
+| `--sjb-lightbox-apertura` | `0.25s` | Fundido de la capa al abrir y al cerrar |
+| `--sjb-lightbox-cambio` | `0.25s` | Fundido de cada foto, al abrir y al pasar a otra, y ampliación de 0.97 a 1 con `scale` (no pisa el `transform` del arrastre) |
 | `--sjb-lightbox-foco` | `#fff` | Anillo de `:focus-visible` |
+
+La salida animada (el diálogo sigue a la vista mientras la opacidad baja a 0) funciona en Chrome y Edge 117+ y en Opera 103+. Hace falta `transition-behavior: allow-discrete` en `display` y en `overlay`, y `overlay` solo lo implementa Chromium: es lo que mantiene el diálogo en la capa superior hasta que acaba el fundido. Safari, aunque transiciona `display` desde la versión 18, y Firefox no tienen `overlay`, así que allí la capa desaparece al instante. La entrada, con `@starting-style`, llega más lejos: Chrome y Edge 117+, Safari 17.5+ y Firefox 129+. Sin estas piezas, o si el navegador descarta lo que no entiende, abrir y cerrar no se rompe: queda como antes, sin animación. El cierre sigue siendo el del diálogo (botón, Escape, clic fuera de la foto o gesto): no hay que esperar al final del fundido.
 
 ## Marcado
 
@@ -173,13 +202,13 @@ En viewports de menos de 40rem, anterior y siguiente van en la barra inferior, j
 
 Tab se queda dentro del diálogo: lo hace el navegador al abrirlo con `showModal()`. Escape lo cierra el propio diálogo; el snippet no lo intercepta.
 
-Flecha izquierda y derecha pasan de foto. Inicio va a la primera y Fin a la última. Los botones anterior y siguiente hacen lo mismo. En la primera y en la última se desactivan si no hay bucle. Un deslizamiento horizontal de unos 50px, o un gesto más corto pero rápido, también cambia de foto: mientras el dedo se mueve, la foto lo sigue, y vuelve a su sitio si no llega al umbral. Un deslizamiento vertical claro hacia abajo cierra. El pellizco no se bloquea: la foto y el hueco oscuro de alrededor tienen `touch-action: pan-y pinch-zoom`.
+Flecha izquierda y derecha pasan de foto. Inicio va a la primera y Fin a la última. Los botones anterior y siguiente hacen lo mismo. En la primera y en la última se desactivan si no hay bucle. Un deslizamiento horizontal de unos 50px, o un gesto más corto pero rápido, también cambia de foto: mientras el dedo se mueve, la foto lo sigue, y vuelve a su sitio si no llega al umbral. Cada foto entra con un fundido corto. Un deslizamiento vertical claro hacia abajo cierra. El pellizco no se bloquea: la foto y el hueco oscuro de alrededor tienen `touch-action: pan-y pinch-zoom`.
 
 El diálogo lleva `aria-label` (la opción `region`). Los botones llevan `aria-label`. El contador y el pie están en una región `aria-live="polite"` y se anuncian al cambiar de foto. Si la foto falla, el mensaje tiene `role="alert"`. El anillo se ve con `:focus-visible`. Los botones miden al menos el valor de `--sjb-lightbox-boton-tamano` (44px por defecto).
 
 Al cerrar, el foco vuelve al enlace de la foto que se estaba viendo, no al que abrió la capa. El scroll de la página se guarda al abrir y se restaura al cerrar. Mientras está abierta, el scroll de la página queda bloqueado y se compensa el ancho de la barra para que el contenido no salte.
 
-Con `prefers-reduced-motion: reduce` no hay transición al soltar el dedo ni giro del indicador de carga. Girar el dispositivo no vuelve a pedir la foto: el tamaño lo resuelve el CSS (`object-fit: contain`, `dvh` y el hueco que dejan la barra y los botones).
+Con `prefers-reduced-motion: reduce` no hay fundido de la capa ni de cada foto, ni transición al soltar el dedo, ni giro del indicador de carga. Girar el dispositivo no vuelve a pedir la foto: el tamaño lo resuelve el CSS (`object-fit: contain`, `dvh` y el hueco que dejan la barra y los botones).
 
 ## Limitaciones
 
@@ -197,4 +226,4 @@ Con `prefers-reduced-motion: reduce` no hay transición al soltar el dedo ni gir
 
 ## Navegadores
 
-Chrome, Edge, Firefox y Safari con diálogo modal (Safari 15.4+, Chrome 37+, Firefox 98+) y Pointer Events. La unidad `dvh` llega en las versiones de 2022 (Chrome 108, Firefox 110, Safari 15.4). Sin esas piezas la capa no se abre o la foto puede quedar bajo la barra del navegador móvil.
+Chrome, Edge, Firefox y Safari con diálogo modal (Safari 15.4+, Chrome 37+, Firefox 98+) y Pointer Events. La unidad `dvh` llega en las versiones de 2022 (Chrome 108, Firefox 110, Safari 15.4). Sin esas piezas la capa no se abre o la foto puede quedar bajo la barra del navegador móvil. El fundido de salida solo se anima en Chromium (Chrome y Edge 117+, Opera 103+); el detalle está en Variables.

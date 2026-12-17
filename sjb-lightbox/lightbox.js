@@ -350,6 +350,11 @@ window.sjbLightbox = window.sjbLightbox || (() => {
             if (ok) {
                 error.hidden = true;
                 img.hidden = false;
+                /* En caché, hidden se quita en el mismo turno y la animación
+                   no vuelve a arrancar. Este reflow la relanza. */
+                img.style.animationName = 'none';
+                void img.offsetWidth;
+                img.style.removeProperty('animation-name');
                 precargarVecinas(fotos, indice, opciones);
             } else {
                 img.hidden = true;
@@ -694,12 +699,30 @@ window.sjbLightbox = window.sjbLightbox || (() => {
         document.body.appendChild(dialogo);
     };
 
+    /* Fondo y desenfoque del contenedor. El defecto está en el diálogo,
+       no en :root: si aquí no hay valor, se quita la propiedad en línea. */
+    const aplicarCapa = (contenedor) => {
+        if (!dialogo || !contenedor) {
+            return;
+        }
+        const estilos = window.getComputedStyle(contenedor);
+        ['--sjb-lightbox-fondo', '--sjb-lightbox-desenfoque'].forEach((nombre) => {
+            const valor = estilos.getPropertyValue(nombre).trim();
+            if (valor === '') {
+                dialogo.style.removeProperty(nombre);
+            } else {
+                dialogo.style.setProperty(nombre, valor);
+            }
+        });
+    };
+
     const abrir = (contenedor, enlace) => {
         if (abierto) {
             return;
         }
         asegurarDialogo();
         contenedorActivo = contenedor;
+        aplicarCapa(contenedor);
         aplicarTextos(opcionesDe(contenedor));
         img.hidden = true;
         error.hidden = true;

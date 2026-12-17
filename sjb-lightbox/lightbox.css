@@ -12,12 +12,15 @@
  */
 dialog.sjb-lightbox {
     --sjb-lightbox-fondo: rgba(0, 0, 0, 0.94);
+    --sjb-lightbox-desenfoque: 0px;
     --sjb-lightbox-texto: #fff;
     --sjb-lightbox-boton: #fff;
     --sjb-lightbox-boton-fondo: rgba(0, 0, 0, 0.45);
     --sjb-lightbox-boton-tamano: 2.75rem;
     --sjb-lightbox-margen: 0.75rem;
     --sjb-lightbox-duracion: 0.2s;
+    --sjb-lightbox-apertura: 0.25s;
+    --sjb-lightbox-cambio: 0.25s;
     --sjb-lightbox-foco: #fff;
 
     box-sizing: border-box;
@@ -36,6 +39,20 @@ dialog.sjb-lightbox {
     background: var(--sjb-lightbox-fondo);
     color: var(--sjb-lightbox-texto);
     font: inherit;
+    opacity: 0;
+    /* blur(0px) no desenfoca. El prefijo cubre Safari 15–17. */
+    backdrop-filter: blur(var(--sjb-lightbox-desenfoque));
+    -webkit-backdrop-filter: blur(var(--sjb-lightbox-desenfoque));
+    /*
+     * El atajo no lleva allow-discrete: si va dentro, un navegador viejo
+     * tira la declaración entera. display y overlay retrasan el cierre;
+     * quien no los entienda ignora la línea de behavior y cierra de golpe.
+     */
+    transition:
+        opacity var(--sjb-lightbox-apertura) ease,
+        display var(--sjb-lightbox-apertura) ease,
+        overlay var(--sjb-lightbox-apertura) ease;
+    transition-behavior: allow-discrete;
     /* Arriba cabe el cierre. A los lados y abajo, la barra no toca el borde. */
     padding:
         calc(env(safe-area-inset-top, 0px) + var(--sjb-lightbox-margen) + var(--sjb-lightbox-boton-tamano))
@@ -45,6 +62,7 @@ dialog.sjb-lightbox {
 }
 
 dialog.sjb-lightbox[open] {
+    opacity: 1;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: minmax(0, 1fr) auto;
@@ -60,6 +78,23 @@ dialog.sjb-lightbox:focus-visible {
 
 dialog.sjb-lightbox::backdrop {
     background: var(--sjb-lightbox-fondo);
+    /* Sin este fundido, el oscuro de detrás no bajaría con el diálogo. */
+    opacity: 0;
+    transition: opacity var(--sjb-lightbox-apertura) ease;
+}
+
+dialog.sjb-lightbox[open]::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    dialog.sjb-lightbox[open] {
+        opacity: 0;
+    }
+
+    dialog.sjb-lightbox[open]::backdrop {
+        opacity: 0;
+    }
 }
 
 .sjb-lightbox__vista {
@@ -85,6 +120,8 @@ dialog.sjb-lightbox::backdrop {
     touch-action: pan-y pinch-zoom;
     user-select: none;
     -webkit-user-drag: none;
+    /* scale, no transform: el arrastre escribe transform en línea. */
+    animation: sjb-lightbox-entrada var(--sjb-lightbox-cambio) ease;
 }
 
 .sjb-lightbox__carga,
@@ -265,13 +302,31 @@ dialog.sjb-lightbox button.sjb-lightbox__btn:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    dialog.sjb-lightbox,
+    dialog.sjb-lightbox::backdrop {
+        transition: none;
+    }
+
     .sjb-lightbox__img {
         transition: none;
+        animation: none;
     }
 
     .sjb-lightbox__carga {
         animation: none;
         border-color: var(--sjb-lightbox-texto);
+    }
+}
+
+@keyframes sjb-lightbox-entrada {
+    from {
+        opacity: 0;
+        scale: 0.97;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
     }
 }
 
