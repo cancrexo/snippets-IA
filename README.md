@@ -8,3 +8,4 @@ Almacén de snippets reutilizables entre proyectos. Cada carpeta es un snippet i
 - [sjb-lightbox](sjb-lightbox/) — Capa ligera para galerías de fotos sobre el <dialog> nativo, sin dependencias.
 - [sjb-masonry](sjb-masonry/) — Galería masonry ligera, en orden por filas, sin dependencias.
 - [sjb-recorte-mano](sjb-recorte-mano/) — Borde irregular, como recortado a mano, para fotos y vídeos, solo con CSS.
+- [sjb-presupuesto-pdf](sjb-presupuesto-pdf/) — Presupuesto en PDF desde Markdown, con encabezado y pie de Acuarel, usando Chrome. Herramienta que se ejecuta, no se copia.
