@@ -1,0 +1,272 @@
+/*
+ * sjb-toast
+ * Avisos toast de éxito, error, aviso e info.
+ * Un contenedor fijo por posición, reutilizado. La animación va en el toast.
+ * Autor: Daniel "Cancrexo" Prol <cancrexo@gmail.com>
+ * Fecha: 2026-12-21
+ */
+
+.sjb-toast {
+    --sjb-toast-fondo: #fff; /* fondo de la tarjeta */
+    --sjb-toast-texto: #1d2327; /* color del texto y del botón de cerrar */
+    --sjb-toast-exito: #00a32a; /* fondo del icono de éxito */
+    --sjb-toast-error: #d63638; /* fondo del icono de error */
+    --sjb-toast-aviso: #dba617; /* fondo del icono de aviso */
+    --sjb-toast-info: #2271b1; /* fondo del icono de info */
+    --sjb-toast-radio: 0.25rem; /* radio de la tarjeta, del icono y del botón */
+    --sjb-toast-ancho: 22rem; /* ancho de la tarjeta */
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    width: var(--sjb-toast-ancho);
+    max-width: calc(100vw - 2rem);
+    margin: 0;
+    padding: 0.7rem 0.6rem 0.7rem 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: var(--sjb-toast-radio);
+    background: var(--sjb-toast-fondo);
+    color: var(--sjb-toast-texto);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.18);
+    font: inherit;
+    line-height: 1.45;
+    pointer-events: auto;
+}
+
+/* El glifo va sobre el color del tipo. El tono se elige para pasar AA (4,5:1). */
+.sjb-toast__icono {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.05rem;
+    border-radius: var(--sjb-toast-radio);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.sjb-toast--exito .sjb-toast__icono {
+    background: var(--sjb-toast-exito);
+    color: #1d2327; /* 4,74:1 sobre #00a32a */
+}
+
+.sjb-toast--error .sjb-toast__icono {
+    background: var(--sjb-toast-error);
+    color: #fff; /* 4,73:1 sobre #d63638 */
+}
+
+.sjb-toast--aviso .sjb-toast__icono {
+    background: var(--sjb-toast-aviso);
+    color: #1d2327; /* 7,17:1 sobre #dba617 */
+}
+
+.sjb-toast--info .sjb-toast__icono {
+    background: var(--sjb-toast-info);
+    color: #fff; /* 5,17:1 sobre #2271b1 */
+}
+
+.sjb-toast__cuerpo {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sjb-toast__titulo {
+    margin: 0;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.sjb-toast__texto {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: 1.45;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.sjb-toast__titulo + .sjb-toast__texto {
+    margin-top: 0.15rem;
+}
+
+/*
+ * button.sjb-toast__cerrar dentro de .sjb-toast es (0, 2, 1): gana a
+ * .wp-core-ui .button (0, 2, 0). Con :hover, :active o :focus queda (0, 3, 1)
+ * y gana a .wp-core-ui .button:focus (0, 3, 0). Sin !important.
+ * Reponen lo que buttons.css y forms.css pisan en los button del escritorio.
+ */
+.sjb-toast button.sjb-toast__cerrar,
+.sjb-toast button.sjb-toast__cerrar:hover,
+.sjb-toast button.sjb-toast__cerrar:active,
+.sjb-toast button.sjb-toast__cerrar:focus {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    border-radius: var(--sjb-toast-radio);
+    background: transparent;
+    color: var(--sjb-toast-texto);
+    box-shadow: none;
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    text-decoration: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: 2px solid transparent;
+    outline-offset: 0;
+}
+
+.sjb-toast button.sjb-toast__cerrar:hover,
+.sjb-toast button.sjb-toast__cerrar:active {
+    background: rgba(29, 35, 39, 0.08);
+}
+
+.sjb-toast button.sjb-toast__cerrar:focus-visible {
+    outline: 2px solid var(--sjb-toast-texto);
+    outline-offset: 2px;
+}
+
+/*
+ * .sjb-toast a[href] es (0, 1, 2): gana a .wp-core-ui a (0, 1, 1).
+ * El snippet no genera enlaces; el texto es plano. La regla cubre un <a>
+ * que el proyecto meta dentro de la tarjeta.
+ */
+.sjb-toast a[href],
+.sjb-toast a[href]:hover,
+.sjb-toast a[href]:active,
+.sjb-toast a[href]:focus {
+    color: var(--sjb-toast-texto);
+    box-shadow: none;
+    font: inherit;
+    text-decoration: underline;
+    outline: 2px solid transparent;
+    outline-offset: 0;
+}
+
+.sjb-toast a[href]:focus-visible {
+    outline: 2px solid var(--sjb-toast-texto);
+    outline-offset: 2px;
+}
+
+/*
+ * z-index 100000: uno por encima de #wpadminbar (99999).
+ * pointer-events none: el hueco entre toasts no se come los clics.
+ * El centrado horizontal (arriba-centro, abajo-centro, centro) usa
+ * left y right a 0, width max-content y margin auto.
+ * El vertical del medio y de centro usa top y bottom a 0, height
+ * max-content y margin auto. La animación (transform) está en el toast,
+ * no en el contenedor, y no se pisan.
+ */
+.sjb-toast__contenedor {
+    position: fixed;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    pointer-events: none;
+}
+
+.sjb-toast__contenedor--arriba-izquierda,
+.sjb-toast__contenedor--medio-izquierda,
+.sjb-toast__contenedor--abajo-izquierda {
+    left: 1rem;
+}
+
+.sjb-toast__contenedor--arriba-derecha,
+.sjb-toast__contenedor--medio-derecha,
+.sjb-toast__contenedor--abajo-derecha {
+    right: 1rem;
+}
+
+.sjb-toast__contenedor--arriba-izquierda,
+.sjb-toast__contenedor--arriba-derecha {
+    top: 1rem;
+}
+
+.sjb-toast__contenedor--abajo-izquierda,
+.sjb-toast__contenedor--abajo-derecha {
+    bottom: 1rem;
+}
+
+.sjb-toast__contenedor--medio-izquierda,
+.sjb-toast__contenedor--medio-derecha {
+    top: 0;
+    bottom: 0;
+    height: max-content;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.sjb-toast__contenedor--arriba-centro,
+.sjb-toast__contenedor--abajo-centro {
+    right: 0;
+    left: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sjb-toast__contenedor--arriba-centro {
+    top: 1rem;
+}
+
+.sjb-toast__contenedor--abajo-centro {
+    bottom: 1rem;
+}
+
+.sjb-toast__contenedor--centro {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: max-content;
+    margin: auto;
+}
+
+.sjb-toast--saliendo {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sjb-toast {
+        animation: sjb-toast-entrada 0.18s ease both;
+    }
+
+    .sjb-toast--saliendo {
+        animation: sjb-toast-salida 0.15s ease forwards;
+    }
+}
+
+@keyframes sjb-toast-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+}
+
+@keyframes sjb-toast-salida {
+    to {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+}

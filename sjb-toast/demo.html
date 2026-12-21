@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sjb-toast — demo</title>
+    <link rel="stylesheet" href="toast.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 4rem 1.25rem 3rem;
+            min-height: 100vh;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+            color: #212529;
+            background: #fff;
+        }
+
+        main {
+            max-width: 40rem;
+            margin: 0 auto;
+        }
+
+        section {
+            margin: 1.75rem 0;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            margin: 0 0 0.35rem;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 0.75rem;
+        }
+
+        .resultado {
+            margin-left: 0.75rem;
+            font-family: ui-monospace, monospace;
+        }
+
+        .demo-fila {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0 0 0.75rem;
+        }
+
+        .demo-host {
+            padding: 1rem;
+            border: 1px dashed #8c8f94;
+            border-radius: 0.25rem;
+        }
+
+        .demo-host p:last-child {
+            margin: 0;
+        }
+
+        /*
+         * Imita los estilos de botón de wp-includes/css/buttons.css
+         * y el selector button de wp-admin/css/forms.css.
+         * :where() no suma especificidad: el choque es el mismo que en el escritorio.
+         * Van sobre body porque el toast se añade ahí, fuera de esta sección.
+         */
+        :where(body) button {
+            box-sizing: border-box;
+            display: inline-block;
+            margin: 0 0.25rem 0 0;
+            padding: 0 10px;
+            min-height: 30px;
+            border: 1px solid #2271b1;
+            border-radius: 3px;
+            background: #f6f7f7;
+            color: #2271b1;
+            box-shadow: none;
+            font-size: 13px;
+            line-height: 2.15384615;
+            vertical-align: top;
+            cursor: pointer;
+        }
+
+        :where(body) button:hover {
+            background: #f0f0f1;
+            border-color: #0a4b78;
+            color: #0a4b78;
+        }
+
+        :where(body) button:focus {
+            background: #f6f7f7;
+            border-color: #3582c4;
+            color: #0a4b78;
+            box-shadow: 0 0 0 1px #3582c4;
+            outline: 2px solid transparent;
+            outline-offset: 0;
+        }
+
+        :where(body) .button,
+        :where(body) .button:hover,
+        :where(body) .button:focus {
+            background: #f6f7f7;
+            color: #2271b1;
+        }
+
+        :where(body) .button:focus {
+            border-color: #3582c4;
+            color: #0a4b78;
+            box-shadow: 0 0 0 1px #3582c4;
+            outline: 2px solid transparent;
+            outline-offset: 0;
+        }
+
+        /* Los lanzadores de la demo no son el botón del host: recuperan el estilo de la página. */
+        button.demo-lanzar,
+        button.demo-lanzar:hover,
+        button.demo-lanzar:focus,
+        button.demo-lanzar:active {
+            margin: 0;
+            padding: 0.4rem 0.75rem;
+            min-height: 0;
+            border: 1px solid #adb5bd;
+            border-radius: 0.25rem;
+            background: #fff;
+            color: inherit;
+            box-shadow: none;
+            font: inherit;
+            line-height: 1.4;
+            vertical-align: middle;
+        }
+
+        button.demo-lanzar:focus-visible {
+            outline: 2px solid #2271b1;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>sjb-toast</h1>
+        <p>Avisos que flotan sobre la página. Salen de <code>toast.js</code> y <code>toast.css</code>. Pasa el ratón por encima, o tabula hasta el botón de cerrar, y el tiempo se detiene.</p>
+
+        <section>
+            <h2>Forma simple</h2>
+            <p>Solo una cadena. Tipo éxito, abajo a la derecha, 5 segundos.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="simple">Guardado</button>
+            </p>
+        </section>
+
+        <section>
+            <h2>Los cuatro tipos</h2>
+            <p>Misma posición, abajo a la derecha. Se apilan: el nuevo queda junto al borde inferior.</p>
+            <div class="demo-fila">
+                <button type="button" class="demo-lanzar" data-tipo="exito">Éxito</button>
+                <button type="button" class="demo-lanzar" data-tipo="error">Error</button>
+                <button type="button" class="demo-lanzar" data-tipo="aviso">Aviso</button>
+                <button type="button" class="demo-lanzar" data-tipo="info">Info</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Las nueve posiciones</h2>
+            <p>Cada botón abre un toast de info en esa posición. «Todas» abre las nueve a la vez.</p>
+            <div class="demo-fila">
+                <button type="button" class="demo-lanzar" data-posicion="arriba-izquierda">arriba-izquierda</button>
+                <button type="button" class="demo-lanzar" data-posicion="arriba-centro">arriba-centro</button>
+                <button type="button" class="demo-lanzar" data-posicion="arriba-derecha">arriba-derecha</button>
+                <button type="button" class="demo-lanzar" data-posicion="medio-izquierda">medio-izquierda</button>
+                <button type="button" class="demo-lanzar" data-posicion="centro">centro</button>
+                <button type="button" class="demo-lanzar" data-posicion="medio-derecha">medio-derecha</button>
+                <button type="button" class="demo-lanzar" data-posicion="abajo-izquierda">abajo-izquierda</button>
+                <button type="button" class="demo-lanzar" data-posicion="abajo-centro">abajo-centro</button>
+                <button type="button" class="demo-lanzar" data-posicion="abajo-derecha">abajo-derecha</button>
+                <button type="button" class="demo-lanzar" id="todas">Todas</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Duración 0</h2>
+            <p>No se cierra solo. El botón de la página llama a la función que devuelve <code>sjbToast</code>.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="fijo">Dejar uno fijo</button>
+                <button type="button" class="demo-lanzar" id="fijo-cerrar">Cerrar el anterior</button>
+                <span id="fijo-resultado" class="resultado" aria-live="polite"></span>
+            </p>
+        </section>
+
+        <section>
+            <h2>Varios apilados</h2>
+            <p>Tres en abajo-izquierda: el tercero queda el más pegado al borde de abajo. Tres en arriba-derecha: el tercero queda el más pegado al borde de arriba.</p>
+            <div class="demo-fila">
+                <button type="button" class="demo-lanzar" id="pila-abajo">Apilar abajo</button>
+                <button type="button" class="demo-lanzar" id="pila-arriba">Apilar arriba</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Se cierra solo</h2>
+            <p>Duración de 2 segundos. Si dejas el ratón encima, espera.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="corto">Dos segundos</button>
+            </p>
+        </section>
+
+        <section>
+            <h2>Texto con salto de línea</h2>
+            <p>La cadena lleva un \n. Tienen que verse dos líneas.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="saltos">Ver el salto</button>
+            </p>
+        </section>
+
+        <section>
+            <h2>Texto con etiquetas HTML</h2>
+            <p>Las etiquetas tienen que verse como texto, no interpretarse.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="html">Ver el texto</button>
+            </p>
+        </section>
+
+        <section>
+            <h2>Tipo o posición no válidos</h2>
+            <p>Caen en éxito y en abajo-derecha.</p>
+            <p>
+                <button type="button" class="demo-lanzar" id="invalido">Probar valores raros</button>
+            </p>
+        </section>
+
+        <section>
+            <h2>Con estilos de botón del host</h2>
+            <p>Este bloque imita las reglas de botón de buttons.css y forms.css: fondo, borde, sombra, altura mínima, line-height, margen y anillo de foco. Van sobre body, con :where() para no subir la especificidad, porque el toast se añade a body y no dentro de la sección. El botón de aquí lleva la clase button y sí debe verse como el de wp-admin. El de cerrar del toast, no.</p>
+            <div class="demo-host">
+                <p>
+                    <button type="button" class="button" id="host">Abrir desde el host</button>
+                </p>
+            </div>
+        </section>
+    </main>
+    <script src="toast.js"></script>
+    <script>
+        const escribir = (id, valor) => {
+            document.getElementById(id).textContent = String(valor);
+        };
+
+        document.getElementById('simple').addEventListener('click', () => {
+            sjbToast('Guardado');
+        });
+
+        document.querySelectorAll('[data-tipo]').forEach((boton) => {
+            boton.addEventListener('click', () => {
+                const tipo = boton.dataset.tipo;
+                sjbToast({
+                    titulo: tipo,
+                    texto: 'Toast de tipo ' + tipo + '.',
+                    tipo: tipo
+                });
+            });
+        });
+
+        document.querySelectorAll('[data-posicion]').forEach((boton) => {
+            boton.addEventListener('click', () => {
+                const posicion = boton.dataset.posicion;
+                sjbToast({
+                    texto: posicion,
+                    tipo: 'info',
+                    posicion: posicion
+                });
+            });
+        });
+
+        document.getElementById('todas').addEventListener('click', () => {
+            document.querySelectorAll('[data-posicion]').forEach((boton) => {
+                const posicion = boton.dataset.posicion;
+                sjbToast({
+                    texto: posicion,
+                    tipo: 'info',
+                    posicion: posicion,
+                    duracion: 8000
+                });
+            });
+        });
+
+        let cerrarFijo = null;
+
+        document.getElementById('fijo').addEventListener('click', () => {
+            cerrarFijo = sjbToast({
+                titulo: 'Se queda',
+                texto: 'duracion: 0. Ciérralo con su botón o con el de la página.',
+                tipo: 'aviso',
+                posicion: 'medio-izquierda',
+                duracion: 0
+            });
+            escribir('fijo-resultado', 'abierto');
+        });
+
+        document.getElementById('fijo-cerrar').addEventListener('click', () => {
+            if (typeof cerrarFijo === 'function') {
+                cerrarFijo();
+                cerrarFijo = null;
+                escribir('fijo-resultado', 'cerrado');
+            }
+        });
+
+        document.getElementById('pila-abajo').addEventListener('click', () => {
+            sjbToast({
+                titulo: 'Uno',
+                texto: 'El más antiguo.',
+                posicion: 'abajo-izquierda'
+            });
+            sjbToast({
+                titulo: 'Dos',
+                texto: 'En medio.',
+                tipo: 'info',
+                posicion: 'abajo-izquierda'
+            });
+            sjbToast({
+                titulo: 'Tres',
+                texto: 'El nuevo, junto al borde inferior.',
+                tipo: 'aviso',
+                posicion: 'abajo-izquierda'
+            });
+        });
+
+        document.getElementById('pila-arriba').addEventListener('click', () => {
+            sjbToast({
+                titulo: 'Uno',
+                texto: 'El más antiguo.',
+                posicion: 'arriba-derecha'
+            });
+            sjbToast({
+                titulo: 'Dos',
+                texto: 'En medio.',
+                tipo: 'info',
+                posicion: 'arriba-derecha'
+            });
+            sjbToast({
+                titulo: 'Tres',
+                texto: 'El nuevo, junto al borde superior.',
+                tipo: 'error',
+                posicion: 'arriba-derecha'
+            });
+        });
+
+        document.getElementById('corto').addEventListener('click', () => {
+            sjbToast({
+                texto: 'Este se cierra a los 2 segundos.',
+                tipo: 'info',
+                posicion: 'medio-derecha',
+                duracion: 2000
+            });
+        });
+
+        document.getElementById('saltos').addEventListener('click', () => {
+            sjbToast('Primera línea.\nSegunda línea.');
+        });
+
+        document.getElementById('html').addEventListener('click', () => {
+            sjbToast({
+                titulo: 'Texto plano',
+                texto: 'Esto es texto: <strong>negrita</strong>, no HTML.',
+                tipo: 'info',
+                posicion: 'abajo-centro'
+            });
+        });
+
+        document.getElementById('invalido').addEventListener('click', () => {
+            sjbToast({
+                texto: 'Tipo y posición no válidos: caen en éxito y abajo-derecha.',
+                tipo: 'peligro',
+                posicion: 'flotante'
+            });
+        });
+
+        document.getElementById('host').addEventListener('click', () => {
+            sjbToast({
+                titulo: 'Desde el host',
+                texto: 'El botón de cerrar no debe parecerse al que abrió este aviso.',
+                tipo: 'error',
+                posicion: 'centro'
+            });
+        });
+    </script>
+</body>
+</html>
