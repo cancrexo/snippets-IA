@@ -10,3 +10,4 @@ Almacén de snippets reutilizables entre proyectos. Cada carpeta es un snippet i
 - [sjb-masonry](sjb-masonry/) — Galería masonry ligera, en orden por filas, sin dependencias.
 - [sjb-recorte-mano](sjb-recorte-mano/) — Borde irregular, como recortado a mano, para fotos y vídeos, solo con CSS.
 - [sjb-presupuesto-pdf](sjb-presupuesto-pdf/) — Presupuesto en PDF desde Markdown, con encabezado y pie de Acuarel, usando Chrome. Herramienta que se ejecuta, no se copia.
+- [sjb-sync-equipos](sjb-sync-equipos/) — Skill de Claude Code que escribe o actualiza el SYNC-README.md de un proyecto para trabajarlo en oficina y casa. Se instala con un enlace, no se copia.
